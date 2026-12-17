@@ -20,6 +20,7 @@ export const baseConfig = {
       name: "Lot 2024",
       species: "oak",
       cut_date: "2024-01-15",
+      initial_volume: 5.0,
       volume_entity: "input_number.firewood_oak_2024",
       moisture_entity: "sensor.firewood_oak_moisture",
     },
