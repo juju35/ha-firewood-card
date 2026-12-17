@@ -44,13 +44,17 @@ export const STYLE = `
     --fw-stroke: #78716c;
     --fw-halo: rgba(0,0,0,.65);
   }
-  .hdr .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: var(--fw-floor); }
-  .hdr .scene { position: absolute; right: 10px; bottom: 7px; }
+  .hdr .ground {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: repeating-linear-gradient(90deg, var(--fw-floor) 0 24px, color-mix(in srgb, var(--fw-stroke) 22%, var(--fw-floor)) 24px 25px);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.28);
+  }
+  .hdr .scene { position: absolute; right: 8px; bottom: 8px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
   .hdr .scene.clickable { cursor: pointer; }
   .hdr .art-svg { display: block; }
-  .hdr .head { position: absolute; left: 14px; top: 10px; right: 132px; display: flex; align-items: flex-start; gap: 12px; min-width: 0; pointer-events: none; }
-  .hdr.has-btn .scene { right: 50px; }
-  .hdr.has-btn .head { right: 172px; }
+  .hdr .head { position: absolute; left: 14px; top: 10px; right: 144px; display: flex; align-items: flex-start; gap: 12px; min-width: 0; pointer-events: none; }
+  .hdr.has-btn .scene { right: 48px; }
+  .hdr.has-btn .head { right: 184px; }
   .hdr .head > .badge-icon { margin-top: 4px; pointer-events: auto; }
   .hdr .titles { flex: 1 1 auto; padding-top: 4px; }
   @container fw-card (max-width: 280px) { .hdr .scene { opacity: .35; right: -16px; } .hdr .head { right: 14px; } }
