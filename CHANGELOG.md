@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 - 2026-12-17
+
+### Features
+
+- First release: the **Firewood Card** (`custom:firewood-card`) and **Firewood Mini Card** (`custom:firewood-mini-card`)
+- Illustrated 90 px woodshed header with stacked log ends colored by seasoning status, moisture drying animation and day/night theme adaptation
+- Batch-by-batch tracking: cut date, wood species seasoning duration (oak, beech, ash, hornbeam, birch, pine, mixed), measured or estimated moisture percentage and ready-to-burn status
+- Ready-to-burn vs drying stock breakdown, season autonomy estimate (including 30-day Home Assistant history burn-rate support) and one-tap **Log burn** drawer (`input_number` or custom script) with 5-second **Undo**
+- Visual editor for both cards, compact mode, 22 languages, zero external runtime dependencies
