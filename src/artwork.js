@@ -1,72 +1,83 @@
 // ---------------------------------------------------------------------------
-// SVG illustrations: rustic timber woodshed with split & round oak/beech logs
+// SVG illustrations: timber firewood shelter with realistic split & round logs
 // ---------------------------------------------------------------------------
 import { clamp } from "./helpers.js";
 
 const logPalette = (status) => {
-  if (status === "ready") return { rim: "#5c2d16", grad: "url(#fw-log-ready)", heart: "#92400e" };
-  if (status === "drying") return { rim: "#713f12", grad: "url(#fw-log-dry)", heart: "#a16207" };
-  if (status === "wet") return { rim: "#365314", grad: "url(#fw-log-wet)", heart: "#4d7c0f" };
-  return { rim: "var(--fw-stroke)", grad: "var(--fw-log-empty)", heart: "var(--fw-stroke)" };
+  if (status === "ready") return { bark: "#4a2a16", rim: "#7c4722", grad: "url(#fw-log-ready)", heart: "#8f5629" };
+  if (status === "drying") return { bark: "#5c4223", rim: "#8b6331", grad: "url(#fw-log-dry)", heart: "#9c6d31" };
+  if (status === "wet") return { bark: "#3a4526", rim: "#5b693c", grad: "url(#fw-log-wet)", heart: "#697947" };
+  return { bark: "var(--fw-stroke)", rim: "var(--fw-stroke)", grad: "var(--fw-log-empty)", heart: "var(--fw-stroke)" };
 };
 
-const drawLogShape = (cx, cy, r, idx, pal) => {
-  // Alternate whole round logs and D-shaped split wedges for natural realism
-  const isSplit = idx % 3 === 1;
-  const angle = (idx * 53) % 180;
-  const rad = (angle * Math.PI) / 180;
-  const dx = (Math.cos(rad) * (r - 1.5)).toFixed(1);
-  const dy = (Math.sin(rad) * (r - 1.5)).toFixed(1);
-  if (isSplit) {
-    const x0 = (cx - r).toFixed(1);
-    const x1 = (cx + r).toFixed(1);
-    const y0 = (cy + r * 0.72).toFixed(1);
-    return `
-      <path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y0} Z" fill="${pal.rim}" stroke="#451a03" stroke-width="0.6"/>
-      <path d="M${(cx - r + 1.1).toFixed(1)} ${(cy + r * 0.56).toFixed(1)} A${(r - 1.1).toFixed(1)} ${(r - 1.1).toFixed(1)} 0 0 1 ${(cx + r - 1.1).toFixed(1)} ${(cy + r * 0.56).toFixed(1)} Z" fill="${pal.grad}"/>
-      <path d="M${(cx - r * 0.45).toFixed(1)} ${(cy + r * 0.35).toFixed(1)} Q${cx.toFixed(1)} ${(cy - r * 0.15).toFixed(1)} ${(cx + r * 0.45).toFixed(1)} ${(cy + r * 0.35).toFixed(1)}" fill="none" stroke="${pal.heart}" stroke-width="0.6" opacity="0.6"/>
-    `;
+const drawLogPiece = (cx, cy, r, idx, pal) => {
+  // Deterministic natural variation across logs: whole rounds, half-split wedges & quarters
+  const shape = idx % 3;
+  const rot = ((idx * 37) % 44) - 22;
+  const crackAngle = ((idx * 67) % 150) * (Math.PI / 180);
+  const dx = (Math.cos(crackAngle) * (r - 1.4)).toFixed(1);
+  const dy = (Math.sin(crackAngle) * (r - 1.4)).toFixed(1);
+
+  if (shape === 1) {
+    // Half-round split log wedge: dark craggy bark ONLY on curved crown, warm grain on flat split base
+    const bY = r * 0.62;
+    const innerR = r - 1.1;
+    const inBY = bY - 0.5;
+    return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot * 0.35})">
+      <path d="M${(-r).toFixed(1)} ${bY.toFixed(1)} A${r} ${r} 0 0 1 ${r.toFixed(1)} ${bY.toFixed(1)} Z" fill="${pal.bark}"/>
+      <path d="M${(-innerR).toFixed(1)} ${inBY.toFixed(1)} A${innerR.toFixed(1)} ${innerR.toFixed(1)} 0 0 1 ${innerR.toFixed(1)} ${inBY.toFixed(1)} Z" fill="${pal.grad}" stroke="${pal.rim}" stroke-width="0.45"/>
+      <path d="M${(-r * 0.48).toFixed(1)} ${(bY - 0.8).toFixed(1)} A${(r * 0.48).toFixed(1)} ${(r * 0.48).toFixed(1)} 0 0 1 ${(r * 0.48).toFixed(1)} ${(bY - 0.8).toFixed(1)}" fill="none" stroke="${pal.heart}" stroke-width="0.5" opacity="0.55"/>
+      <circle cx="0" cy="${(bY - 0.9).toFixed(1)}" r="0.8" fill="${pal.heart}" opacity="0.7"/>
+    </g>`;
   }
-  return `
-    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${pal.rim}" stroke="#451a03" stroke-width="0.6"/>
-    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r - 1.15).toFixed(1)}" fill="${pal.grad}"/>
-    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r - 2.4).toFixed(1)}" fill="none" stroke="${pal.heart}" stroke-width="0.55" opacity="0.55"/>
-    <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(cx + Number(dx)).toFixed(1)}" y2="${(cy + Number(dy)).toFixed(1)}" stroke="${pal.rim}" stroke-width="0.7" opacity="0.7"/>
-  `;
+
+  if (shape === 2) {
+    // Quarter-split wedge resting snugly between round logs
+    const w = r * 0.96;
+    const topY = -r * 0.88;
+    const botY = r * 0.72;
+    return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot * 0.45})">
+      <path d="M0 ${topY.toFixed(1)} Q${(w * 0.95).toFixed(1)} ${(topY * 0.25).toFixed(1)} ${w.toFixed(1)} ${botY.toFixed(1)} H${(-w).toFixed(1)} Q${(-w * 0.95).toFixed(1)} ${(topY * 0.25).toFixed(1)} 0 ${topY.toFixed(1)} Z" fill="${pal.bark}"/>
+      <path d="M0 ${(topY + 1.2).toFixed(1)} Q${(w * 0.78).toFixed(1)} ${(topY * 0.2).toFixed(1)} ${(w - 1).toFixed(1)} ${(botY - 0.7).toFixed(1)} H${(-(w - 1)).toFixed(1)} Q${(-w * 0.78).toFixed(1)} ${(topY * 0.2).toFixed(1)} 0 ${(topY + 1.2).toFixed(1)} Z" fill="${pal.grad}" stroke="${pal.rim}" stroke-width="0.45"/>
+      <line x1="0" y1="0" x2="0" y2="${(botY - 1.1).toFixed(1)}" stroke="${pal.heart}" stroke-width="0.55" opacity="0.65"/>
+    </g>`;
+  }
+
+  // Whole round log end-grain with bark ring, growth ring, pith & drying check
+  return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})">
+    <circle cx="0" cy="0" r="${r}" fill="${pal.bark}" stroke="#2f1a0d" stroke-width="0.45"/>
+    <circle cx="0" cy="0" r="${(r - 1.1).toFixed(1)}" fill="${pal.grad}"/>
+    <circle cx="0" cy="0" r="${(r * 0.52).toFixed(1)}" fill="none" stroke="${pal.heart}" stroke-width="0.45" opacity="0.5"/>
+    <circle cx="0" cy="0" r="0.8" fill="${pal.heart}" opacity="0.72"/>
+    <line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${pal.bark}" stroke-width="0.65" opacity="0.68" stroke-linecap="round"/>
+  </g>`;
 };
 
 const drawBayLogs = (batch, startX, bayW, baseY) => {
   const cols = 4;
   const rows = 4;
-  const total = cols * rows;
+  const slots = [];
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const r = 4.2 + ((row + col) % 2) * 0.3;
+      const cx = startX + 6 + col * 9.3 + (row % 2 === 1 ? 1.9 : 0);
+      const cy = baseY - 4.3 - row * 7.6;
+      if (cx + r <= startX + bayW - 0.6) slots.push({ cx, cy, r });
+    }
+  }
   const fillRatio =
     !batch
       ? 0
       : batch.volume !== null && batch.initialVolume && batch.initialVolume > 0
         ? clamp(batch.volume / batch.initialVolume, 0, 1)
         : 0.9;
-  const filled = batch ? clamp(Math.round(fillRatio * total), 1, total) : 0;
+  const filled = batch ? clamp(Math.round(fillRatio * slots.length), 1, slots.length) : 0;
   const pal = logPalette(batch?.status);
-  const r = 4.7;
-  const gapX = 10.2;
-  const gapY = 8.8;
-  let out = "";
-  let idx = 0;
 
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      const cx = startX + 7.2 + col * gapX + (row % 2 === 1 ? 2.1 : 0);
-      const cy = baseY - 5.2 - row * gapY;
-      if (cx + r > startX + bayW - 0.8) continue;
-      if (idx < filled) {
-        out += drawLogShape(cx, cy, r, idx, pal);
-      } else {
-        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r - 0.6).toFixed(1)}" fill="none" stroke="var(--secondary-text-color)" stroke-width="0.7" stroke-dasharray="1.8 1.8" opacity="0.25"/>`;
-      }
-      idx++;
-    }
-  }
-  return out;
+  return slots
+    .slice(0, filled)
+    .map((s, idx) => drawLogPiece(s.cx, s.cy, s.r, idx, pal))
+    .join("");
 };
 
 export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true } = {}) => {
@@ -74,16 +85,20 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
   const b1 = model.batches[1] || b0;
   const baseY = 67.5;
 
-  const slats = [30, 37, 44, 51, 58, 64]
-    .map((y) => `<line x1="13" y1="${y}" x2="107" y2="${y}" stroke="#78350f" stroke-width="0.9" opacity="0.22"/>`)
+  const slats = [28, 34, 40, 46, 52, 58, 63]
+    .map((y) => `<rect x="13" y="${y}" width="92" height="3.2" rx="0.5" fill="#78350f" opacity="0.16"/>`)
+    .join("");
+
+  const rafters = [14, 30, 46, 72, 88, 102]
+    .map((rx) => `<rect x="${rx}" y="22.5" width="2.2" height="3" rx="0.5" fill="#5c2d16"/>`)
     .join("");
 
   const vapor =
     animate && model.hasDrying
       ? `
       <g class="fw-vapor">
-        <path d="M 114 48 Q 119 41 114 34" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.8" stroke-linecap="round" class="fw-v1"/>
-        <path d="M 120 55 Q 125 48 120 41" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.6" stroke-linecap="round" class="fw-v2"/>
+        <path d="M 113 46 Q 119 39 113 32" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.8" stroke-linecap="round" class="fw-v1"/>
+        <path d="M 119.5 53 Q 125 46 119.5 39" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.5" stroke-linecap="round" class="fw-v2"/>
       </g>
     `
       : "";
@@ -99,50 +114,57 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
         <stop offset="50%" stop-color="#b45309"/>
         <stop offset="100%" stop-color="#78350f"/>
       </linearGradient>
-      <radialGradient id="fw-log-ready" cx="42%" cy="38%" r="60%">
-        <stop offset="0%" stop-color="#fde68a"/>
-        <stop offset="55%" stop-color="#f59e0b"/>
-        <stop offset="100%" stop-color="#b45309"/>
+      <radialGradient id="fw-log-ready" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f5e3c6"/>
+        <stop offset="58%" stop-color="#d9a467"/>
+        <stop offset="100%" stop-color="#a86e37"/>
       </radialGradient>
-      <radialGradient id="fw-log-dry" cx="42%" cy="38%" r="60%">
-        <stop offset="0%" stop-color="#fef08a"/>
-        <stop offset="60%" stop-color="#eab308"/>
-        <stop offset="100%" stop-color="#a16207"/>
+      <radialGradient id="fw-log-dry" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f9edd2"/>
+        <stop offset="58%" stop-color="#deb16b"/>
+        <stop offset="100%" stop-color="#b37b3b"/>
       </radialGradient>
-      <radialGradient id="fw-log-wet" cx="42%" cy="38%" r="60%">
-        <stop offset="0%" stop-color="#d9f99d"/>
-        <stop offset="60%" stop-color="#84cc16"/>
-        <stop offset="100%" stop-color="#4d7c0f"/>
+      <radialGradient id="fw-log-wet" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#e4ecd1"/>
+        <stop offset="60%" stop-color="#a8b97c"/>
+        <stop offset="100%" stop-color="#6f8048"/>
       </radialGradient>
       <linearGradient id="fw-vapor-g" x1="0" y1="1" x2="0" y2="0">
         <stop offset="0%" stop-color="var(--fw-vapor)" stop-opacity="0.9"/>
-        <stop offset="100%" stop-color="var(--fw-vapor)" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="var(--fw-vapor)" stop-opacity="0.12"/>
       </linearGradient>
       <linearGradient id="fw-eave-sh" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.32"/>
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <!-- Sloped shingle roof with course lines -->
-    <polygon points="8,24 60,5 112,24" fill="url(#fw-roof-g)" stroke="var(--fw-stroke)" stroke-width="1.2" stroke-linejoin="round"/>
-    <line x1="25" y1="18" x2="95" y2="18" stroke="#94a3b8" stroke-width="0.6" opacity="0.45"/>
-    <path d="M 4 25 L 60 4 L 116 25" fill="none" stroke="var(--fw-stroke)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Shed back & slatted timber walls -->
-    <rect x="12" y="24" width="96" height="43.5" fill="var(--fw-shed-bg)" stroke="var(--fw-stroke)" stroke-width="1.1"/>
+    <!-- Ground contact shadow beneath shed skids -->
+    <ellipse cx="59" cy="73.2" rx="52" ry="1.8" fill="#000000" opacity="0.18"/>
+    <!-- Shed recessed louvered timber interior -->
+    <rect x="11" y="23.5" width="96" height="44" fill="var(--fw-shed-bg)" stroke="var(--fw-stroke)" stroke-width="1"/>
     ${slats}
-    <rect x="13" y="24" width="94" height="5" fill="url(#fw-eave-sh)"/>
-    <!-- Timber posts & knee braces -->
-    <rect x="11" y="24" width="2.8" height="43.5" fill="url(#fw-timber)"/>
-    <rect x="106.2" y="24" width="2.8" height="43.5" fill="url(#fw-timber)"/>
-    <rect x="58.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
-    <path d="M 13.5 31 L 20.5 24 M 106.5 31 L 99.5 24 M 53 24 L 60 31 L 67 24" fill="none" stroke="#78350f" stroke-width="1.6" opacity="0.72"/>
-    ${drawBayLogs(b0, 14, 44, baseY)}
-    ${drawBayLogs(b1, 62.5, 44, baseY)}
-    <!-- Pallet floor & skids flush on ground -->
-    <rect x="9" y="67.5" width="102" height="3.2" rx="1" fill="url(#fw-timber)" stroke="#451a03" stroke-width="0.6"/>
-    <rect x="15" y="70.7" width="9" height="3.3" rx="0.8" fill="#5c2d16"/>
-    <rect x="55.5" y="70.7" width="9" height="3.3" rx="0.8" fill="#5c2d16"/>
-    <rect x="96" y="70.7" width="9" height="3.3" rx="0.8" fill="#5c2d16"/>
+    <rect x="12" y="23.5" width="94" height="7" fill="url(#fw-eave-sh)"/>
+    <!-- Overhanging rafter tails & sloped slate roof with courses -->
+    ${rafters}
+    <polygon points="7,24 59,4.5 111,24" fill="url(#fw-roof-g)" stroke="var(--fw-stroke)" stroke-width="1.1" stroke-linejoin="round"/>
+    <line x1="25" y1="17.5" x2="93" y2="17.5" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="4 2" opacity="0.4"/>
+    <path d="M 3.5 25 L 59 3.8 L 114.5 25" fill="none" stroke="var(--fw-stroke)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Heavy timber posts & pegged diagonal knee braces -->
+    <rect x="10.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
+    <rect x="57.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
+    <rect x="104.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
+    <path d="M 13.5 31 L 20.5 24 M 104.5 31 L 97.5 24 M 51 24 L 59 31.5 L 67 24" fill="none" stroke="#78350f" stroke-width="1.6" opacity="0.75"/>
+    <!-- Seasoned & drying firewood bays -->
+    ${drawBayLogs(b0, 14.5, 42, baseY)}
+    ${drawBayLogs(b1, 61.5, 42, baseY)}
+    <!-- Ventilated slatted pallet deck & timber skids flush on ground -->
+    <rect x="8.5" y="67.5" width="101" height="3.2" rx="0.9" fill="url(#fw-timber)" stroke="#451a03" stroke-width="0.6"/>
+    <rect x="14" y="70.7" width="9" height="3.3" rx="0.7" fill="#5c2d16"/>
+    <rect x="54.5" y="70.7" width="9" height="3.3" rx="0.7" fill="#5c2d16"/>
+    <rect x="95" y="70.7" width="9" height="3.3" rx="0.7" fill="#5c2d16"/>
+    <!-- Side chopping stump resting on floor next to shed -->
+    <rect x="111.5" y="64" width="8.5" height="10" rx="1.2" fill="#7c4722" stroke="#451a03" stroke-width="0.6"/>
+    <ellipse cx="115.75" cy="64" rx="4.25" ry="1.4" fill="url(#fw-log-ready)" stroke="#4a2a16" stroke-width="0.5"/>
     ${vapor}
   </svg>`;
 };
