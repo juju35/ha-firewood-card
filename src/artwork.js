@@ -94,9 +94,25 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
     .join("");
 
   const breeze = animate
-    ? `<g class="fw-breeze" fill="none" stroke="var(--fw-vapor)" stroke-width="1" stroke-linecap="round" opacity="0.55">
-         <path d="M 62 32 q 8 -1.8 16 0 t 16 0"/>
-         <path d="M 66 40 q 7 -1.5 14 0 t 14 0"/>
+    ? `<g class="fw-breeze" fill="none" stroke="var(--fw-vapor)" stroke-width="1.35" stroke-linecap="round" opacity="0.72">
+         <path d="M 18 32 q 7 -2.2 14 0 t 14 0"/>
+         <path d="M 65 32 q 7 -2.2 14 0 t 14 0"/>
+         <path d="M 21 39 q 6 -1.8 12 0 t 12 0"/>
+       </g>`
+    : "";
+
+  const hangingTag = `
+    <g class="${animate ? "fw-sway" : ""}">
+      <line x1="59" y1="25" x2="59" y2="30" stroke="#78350f" stroke-width="0.9"/>
+      <rect x="56.5" y="30" width="5" height="6.5" rx="1" fill="#fde68a" stroke="#92400e" stroke-width="0.7"/>
+      <circle cx="59" cy="34" r="1.1" fill="${model.hasDrying ? "var(--fw-warn)" : "var(--fw-ok)"}"/>
+    </g>`;
+
+  const sparks = animate
+    ? `<g class="fw-spark" fill="#fffbeb">
+         <path d="M22 50 l.7 1.8 1.8.7 -1.8.7 -.7 1.8 -.7-1.8 -1.8-.7 1.8-.7 Z"/>
+         <path d="M40 44 l.6 1.5 1.5.6 -1.5.6 -.6 1.5 -.6-1.5 -1.5-.6 1.5-.6 Z"/>
+         <path d="M84 48 l.7 1.8 1.8.7 -1.8.7 -.7 1.8 -.7-1.8 -1.8-.7 1.8-.7 Z"/>
        </g>`
     : "";
 
@@ -104,9 +120,9 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
     animate && model.hasDrying
       ? `
       <g class="fw-vapor">
-        <path d="M 112 46 Q 118 39 112 32" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.8" stroke-linecap="round" class="fw-v1"/>
-        <path d="M 118 53 Q 124 46 118 39" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.5" stroke-linecap="round" class="fw-v2"/>
-        <path d="M 88 30 Q 93 24 88 18" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.4" stroke-linecap="round" class="fw-v3"/>
+        <path d="M 112 46 Q 119 38 112 30" fill="none" stroke="url(#fw-vapor-g)" stroke-width="2" stroke-linecap="round" class="fw-v1"/>
+        <path d="M 118 53 Q 125 45 118 37" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.7" stroke-linecap="round" class="fw-v2"/>
+        <path d="M 88 29 Q 94 22 88 15" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.6" stroke-linecap="round" class="fw-v3"/>
       </g>
     `
       : "";
@@ -163,6 +179,8 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
     <rect x="104.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
     <path d="M 13.5 31 L 20.5 24 M 104.5 31 L 97.5 24 M 51 24 L 59 31.5 L 67 24" fill="none" stroke="#78350f" stroke-width="1.6" opacity="0.75"/>
     ${breeze}
+    ${hangingTag}
+    ${sparks}
     <!-- Seasoned & drying firewood bays -->
     ${drawBayLogs(b0, 14.5, 42, baseY)}
     ${drawBayLogs(b1, 61.5, 42, baseY)}

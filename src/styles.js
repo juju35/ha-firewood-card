@@ -97,14 +97,20 @@ export const STYLE = `
   .rbtn .icon { width: 17px; height: 17px; }
   .rbtn:hover { color: var(--primary-text-color); }
 
-  .fw-v1 { animation: fw-rise 2s ease-in-out infinite; }
-  .fw-v2 { animation: fw-rise 2s ease-in-out .65s infinite; }
-  .fw-v3 { animation: fw-rise 2s ease-in-out 1.3s infinite; }
+  .fw-v1 { animation: fw-rise 2s ease-out infinite; }
+  .fw-v2 { animation: fw-rise 2s ease-out .65s infinite; }
+  .fw-v3 { animation: fw-rise 2s ease-out 1.3s infinite; }
   .fw-breeze { animation: fw-sweep 2s ease-in-out infinite; }
+  .fw-sway { transform-box: view-box; transform-origin: 59px 25px; animation: fw-sway 2s ease-in-out infinite; }
+  .fw-spark path { transform-box: fill-box; transform-origin: center; animation: fw-twinkle 2s ease-in-out infinite; }
+  .fw-spark path:nth-child(2) { animation-delay: .65s; }
+  .fw-spark path:nth-child(3) { animation-delay: 1.3s; }
   .fw-glint { animation: fw-glow 2s ease-in-out infinite; }
-  @keyframes fw-rise { 0%, 100% { opacity: 0; transform: translateY(3px); } 45% { opacity: .88; } 85% { opacity: 0; transform: translateY(-7px); } }
-  @keyframes fw-sweep { 0%, 100% { opacity: .18; transform: translateX(-3px); } 50% { opacity: .72; transform: translateX(3px); } }
-  @keyframes fw-glow { 0%, 100% { opacity: .28; } 50% { opacity: .72; } }
+  @keyframes fw-rise { 0% { opacity: 0; transform: translate(0, 4px); } 35% { opacity: .95; } 100% { opacity: 0; transform: translate(3px, -9px); } }
+  @keyframes fw-sweep { 0%, 100% { opacity: .2; transform: translateX(-6px); } 50% { opacity: .9; transform: translateX(6px); } }
+  @keyframes fw-sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+  @keyframes fw-twinkle { 0%, 100% { opacity: .25; transform: scale(.45) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+  @keyframes fw-glow { 0%, 100% { opacity: .28; } 50% { opacity: .78; } }
   @keyframes fw-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
   .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
