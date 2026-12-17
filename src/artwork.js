@@ -93,12 +93,20 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
     .map((rx) => `<rect x="${rx}" y="22.5" width="2.2" height="3" rx="0.5" fill="#5c2d16"/>`)
     .join("");
 
+  const breeze = animate
+    ? `<g class="fw-breeze" fill="none" stroke="var(--fw-vapor)" stroke-width="1" stroke-linecap="round" opacity="0.55">
+         <path d="M 62 32 q 8 -1.8 16 0 t 16 0"/>
+         <path d="M 66 40 q 7 -1.5 14 0 t 14 0"/>
+       </g>`
+    : "";
+
   const vapor =
     animate && model.hasDrying
       ? `
       <g class="fw-vapor">
-        <path d="M 113 46 Q 119 39 113 32" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.8" stroke-linecap="round" class="fw-v1"/>
-        <path d="M 119.5 53 Q 125 46 119.5 39" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.5" stroke-linecap="round" class="fw-v2"/>
+        <path d="M 112 46 Q 118 39 112 32" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.8" stroke-linecap="round" class="fw-v1"/>
+        <path d="M 118 53 Q 124 46 118 39" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.5" stroke-linecap="round" class="fw-v2"/>
+        <path d="M 88 30 Q 93 24 88 18" fill="none" stroke="url(#fw-vapor-g)" stroke-width="1.4" stroke-linecap="round" class="fw-v3"/>
       </g>
     `
       : "";
@@ -147,13 +155,14 @@ export const woodshedArtSvg = (model, { width = 128, height = 74, animate = true
     <!-- Overhanging rafter tails & sloped slate roof with courses -->
     ${rafters}
     <polygon points="7,24 59,4.5 111,24" fill="url(#fw-roof-g)" stroke="var(--fw-stroke)" stroke-width="1.1" stroke-linejoin="round"/>
-    <line x1="25" y1="17.5" x2="93" y2="17.5" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="4 2" opacity="0.4"/>
+    <line x1="25" y1="17.5" x2="93" y2="17.5" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="4 2" class="${animate ? "fw-glint" : ""}"/>
     <path d="M 3.5 25 L 59 3.8 L 114.5 25" fill="none" stroke="var(--fw-stroke)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
     <!-- Heavy timber posts & pegged diagonal knee braces -->
     <rect x="10.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
     <rect x="57.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
     <rect x="104.5" y="24" width="3" height="43.5" fill="url(#fw-timber)"/>
     <path d="M 13.5 31 L 20.5 24 M 104.5 31 L 97.5 24 M 51 24 L 59 31.5 L 67 24" fill="none" stroke="#78350f" stroke-width="1.6" opacity="0.75"/>
+    ${breeze}
     <!-- Seasoned & drying firewood bays -->
     ${drawBayLogs(b0, 14.5, 42, baseY)}
     ${drawBayLogs(b1, 61.5, 42, baseY)}
