@@ -1,0 +1,19 @@
+{
+  "name": "ha-firewood-card",
+  "version": "1.0.0",
+  "description": "Illustrated Lovelace cards for Home Assistant firewood management: log batches by cut date, measured moisture, seasoning time and ready-to-burn stock.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/firewood-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  }
+}
