@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-19
+
+### Features
+
+- Illustrated header moved outdoors: sky, rolling hills, pine treeline and drifting clouds behind the woodshed, a distant cottage whose chimney smokes once wood is ready to burn, stars in the dark theme and an earth ground bar.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes

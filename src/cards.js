@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Cards: FirewoodCard and FirewoodMiniCard
 // ---------------------------------------------------------------------------
-import { ringGaugeSvg, woodshedArtSvg } from "./artwork.js";
+import { ringGaugeSvg, woodlandBackdropSvg, woodshedArtSvg } from "./artwork.js";
 import { fwPlacePill, ICONS } from "./core.js";
 import { computeFirewoodModel, DAY_MS, HISTORY_DAYS, isEntityId } from "./firewood-math.js";
 import { clamp, domainOf, esc, fmtNum, intlLocale, lang, svgIcon, t } from "./helpers.js";
@@ -314,6 +314,7 @@ export class FirewoodBase extends HTMLElement {
 
     return `
       <div class="hdr${night}${closeBtn ? " has-btn" : ""}">
+        ${woodlandBackdropSvg(model, { animate })}
         <div class="scene${model.moreInfoEntity ? " clickable" : ""}"${entityAttr}>${woodshedArtSvg(model, { animate })}</div>
         <div class="ground"></div>
         <div class="head">

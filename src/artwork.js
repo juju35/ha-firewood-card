@@ -206,3 +206,49 @@ export const ringGaugeSvg = (pct) => {
     <circle cx="20" cy="20" r="${r}" class="ring-val" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"/>
   </svg>`;
 };
+
+// Full-width woodland clearing behind the title: hills, a pine treeline, a distant cottage
+// whose chimney smokes once there is seasoned wood to burn, drifting clouds and night stars.
+export const woodlandBackdropSvg = (model, { animate = true } = {}) => {
+  const smoke = model.status === "ok" || model.status === "warn";
+  const pine = (x, h) =>
+    `<path d="M${x} ${76 - h}l${h * 0.32} ${h * 0.55}h-${h * 0.14}l${h * 0.22} ${h * 0.45}H${x - h * 0.4}l${h * 0.22}-${h * 0.45}h-${h * 0.14}Z"/>`;
+  const pines = [
+    [150, 20],
+    [163, 15],
+    [176, 23],
+    [262, 17],
+    [274, 22],
+    [372, 19],
+    [384, 14],
+    [412, 22],
+    [470, 18],
+  ]
+    .map(([x, h]) => pine(x, h))
+    .join("");
+  const stars = [
+    [130, 5],
+    [206, 9],
+    [270, 3],
+    [338, 8],
+    [398, 4],
+    [446, 10],
+  ]
+    .map(([x, y], i) => `<circle class="${animate ? `fw-star${i % 2 ? " d2" : ""}` : ""}" cx="${x}" cy="${y}" r="${i % 3 ? 0.8 : 1.1}"/>`)
+    .join("");
+  const puffs = smoke
+    ? `<g fill="var(--fw-smoke)">${[0, 1, 2]
+        .map((i) => `<circle class="${animate ? `fw-puff p${i}` : ""}" cx="436" cy="${52 - i * 6}" r="${2 + i}"/>`)
+        .join("")}</g>`
+    : "";
+  return `<svg class="bg" viewBox="0 0 600 82" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g class="fw-stars" fill="#fff">${stars}</g>
+    <g fill="var(--fw-cloud)"><g transform="translate(300 3) scale(.6)"><path class="${animate ? "fw-cloud" : ""}" d="M0 10a6 6 0 0 1 5-9 9 9 0 0 1 16 1 6 6 0 0 1 7 8Z"/></g><g transform="translate(410 2) scale(.8)"><path class="${animate ? "fw-cloud d2" : ""}" d="M0 6a4 4 0 0 1 3-6 6 6 0 0 1 11 1 4 4 0 0 1 5 5Z"/></g></g>
+    <path d="M0 68q80-18 170-6t170-8 150 4 110-2v26H0Z" fill="var(--fw-hill1)"/>
+    <g fill="var(--fw-pine)">${pines}</g>
+    ${puffs}
+    <path d="M426 76V64l9-7 9 7v12Z" fill="var(--fw-pine)"/><path d="M438 60v-6h3v8" fill="var(--fw-pine)"/>
+    <rect x="432" y="67" width="3.4" height="3.4" fill="var(--fw-lamp)"/>
+    <path d="M0 74q100-8 200-1t200-3 200 2v10H0Z" fill="var(--fw-hill2)"/>
+  </svg>`;
+};
