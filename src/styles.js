@@ -11,9 +11,15 @@ export const STYLE = `
     --fw-idle: var(--secondary-text-color, #9e9e9e);
     --fw-tile: var(--secondary-background-color, rgba(127,127,127,.08));
     --fw-track: color-mix(in srgb, var(--primary-text-color) 12%, transparent);
-    --fw-wall: #f7f1e7;
-    --fw-wall-b: #eadfce;
-    --fw-floor: #b8a389;
+    --fw-wall: #cfe6f5;
+    --fw-wall-b: #f3efe2;
+    --fw-floor: #a3845f;
+    --fw-hill1: #d3e3c0;
+    --fw-hill2: #b7d29b;
+    --fw-pine: #8fb48a;
+    --fw-cloud: #ffffff;
+    --fw-smoke: rgba(120,120,120,.28);
+    --fw-lamp: #fff4c9;
     --fw-shed-bg: #fffaf2;
     --fw-shed-wood: #78350f;
     --fw-roof: #64748b;
@@ -36,18 +42,29 @@ export const STYLE = `
 
   .hdr { position: relative; height: 90px; overflow: hidden; background: linear-gradient(180deg, var(--fw-wall) 0%, var(--fw-wall-b) 100%); }
   .hdr.night {
-    --fw-wall: #241e18;
-    --fw-wall-b: #191511;
+    --fw-wall: #141d2b;
+    --fw-wall-b: #252a30;
     --fw-floor: #3f352b;
+    --fw-hill1: #23302c;
+    --fw-hill2: #1d2a22;
+    --fw-pine: #18241f;
+    --fw-cloud: #3c4a5a;
+    --fw-smoke: rgba(200,200,210,.18);
+    --fw-lamp: #ffcf6e;
     --fw-shed-bg: #26211c;
     --fw-roof: #334155;
     --fw-stroke: #78716c;
     --fw-halo: rgba(0,0,0,.65);
   }
+  .hdr .bg { position: absolute; left: 0; top: 0; width: 100%; height: 82px; }
+  .hdr .fw-stars { display: none; }
+  .hdr.night .fw-stars { display: inline; }
   .hdr .ground {
     position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
-    background: repeating-linear-gradient(90deg, var(--fw-floor) 0 24px, color-mix(in srgb, var(--fw-stroke) 22%, var(--fw-floor)) 24px 25px);
-    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.28);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--fw-hill2) 70%, var(--fw-floor)) 0 2px, var(--fw-floor) 2px),
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(0,0,0,.08) 18px 20px);
+    background-blend-mode: multiply;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.22);
   }
   .hdr .scene { position: absolute; right: 8px; bottom: 8px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
   .hdr .scene.clickable { cursor: pointer; }
@@ -77,7 +94,7 @@ export const STYLE = `
     border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); white-space: nowrap;
   }
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
-  .crit .pill .dot { animation: fw-blink 1.4s ease-in-out infinite; }
+  .crit .pill .dot { animation: fw-blink 1s ease-in-out infinite; }
   .trow { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .trow > .name { flex: 0 1 auto; min-width: 0; }
   .trow > .pill { margin-top: -2px; }
@@ -98,14 +115,23 @@ export const STYLE = `
   .rbtn:hover { color: var(--primary-text-color); }
 
   .fw-v1 { animation: fw-rise 2s ease-out infinite; }
-  .fw-v2 { animation: fw-rise 2s ease-out .65s infinite; }
-  .fw-v3 { animation: fw-rise 2s ease-out 1.3s infinite; }
+  .fw-v2 { animation: fw-rise 2s ease-out -.65s infinite; }
+  .fw-v3 { animation: fw-rise 2s ease-out -1.3s infinite; }
   .fw-breeze { animation: fw-sweep 2s ease-in-out infinite; }
   .fw-sway { transform-box: view-box; transform-origin: 59px 25px; animation: fw-sway 2s ease-in-out infinite; }
   .fw-spark path { transform-box: fill-box; transform-origin: center; animation: fw-twinkle 2s ease-in-out infinite; }
-  .fw-spark path:nth-child(2) { animation-delay: .65s; }
-  .fw-spark path:nth-child(3) { animation-delay: 1.3s; }
+  .fw-spark path:nth-child(2) { animation-delay: -.65s; }
+  .fw-spark path:nth-child(3) { animation-delay: -1.3s; }
   .fw-glint { animation: fw-glow 2s ease-in-out infinite; }
+  .fw-cloud { animation: fw-drift 4s ease-in-out infinite; }
+  .fw-cloud.d2 { animation-delay: -2s; }
+  .fw-star { animation: fw-glow 2s ease-in-out infinite; }
+  .fw-star.d2 { animation-delay: -1s; }
+  .fw-puff { transform-box: fill-box; transform-origin: center; animation: fw-smoke 2s ease-out infinite; }
+  .fw-puff.p1 { animation-delay: -.67s; }
+  .fw-puff.p2 { animation-delay: -1.33s; }
+  @keyframes fw-drift { 0%, 100% { transform: translateX(-12px); } 50% { transform: translateX(12px); } }
+  @keyframes fw-smoke { 0% { opacity: 0; transform: translate(0, 6px) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -14px) scale(1.5); } }
   @keyframes fw-rise { 0% { opacity: 0; transform: translate(0, 4px); } 35% { opacity: .95; } 100% { opacity: 0; transform: translate(3px, -9px); } }
   @keyframes fw-sweep { 0%, 100% { opacity: .2; transform: translateX(-6px); } 50% { opacity: .9; transform: translateX(6px); } }
   @keyframes fw-sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }

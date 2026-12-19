@@ -150,7 +150,7 @@ batches:
 
 | State | Light | Dark |
 |---|---|---|
-| Active seasoning — cross-ventilation breeze, swinging tag, sparkles and rising drying vapor | <img src="https://raw.githubusercontent.com/juju35/ha-firewood-card/main/screenshots/drying.gif" alt="drying animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-firewood-card/main/screenshots/drying-dark.gif" alt="drying animation, dark" width="400"> |
+| Active seasoning — cross-ventilation breeze, swinging tag, sparkles, rising drying vapor, drifting clouds and a smoking cottage chimney | <img src="https://raw.githubusercontent.com/juju35/ha-firewood-card/main/screenshots/drying.gif" alt="drying animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-firewood-card/main/screenshots/drying-dark.gif" alt="drying animation, dark" width="400"> |
 
 ### Firewood
 
