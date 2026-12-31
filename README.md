@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-firewood-card/main/images/icon.svg" alt="Firewood Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-firewood-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Illustrated Lovelace cards for Home Assistant **firewood management**: track wood piles batch by batch with cut date, wood species seasoning duration, measured or estimated moisture percentage, remaining drying time, ready-to-burn vs drying stock breakdown, and one-tap burn logging.
 
 The cards work both with moisture sensors and `input_number` helpers **and standalone** — give them only a `cut_date`, `species` and `volume` (or `volume_entity`), and they estimate moisture curve, seasoning progress, ready-to-burn volume and season autonomy from Home Assistant history automatically.
