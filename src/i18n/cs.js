@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Krok zápisu",
   ed_appearance: "Vzhled a chování",
   ed_icon: "Vlastní ikona",
-  ed_animations: "Animace sušení",
+  ed_animations: "Animace",
   ed_compact: "Kompaktní režim",
   ed_zoom: "Tlačítko zvětšení",
   ed_illustration_theme: "Motiv ilustrace",

@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Korak upisa",
   ed_appearance: "Izgled i ponašanje",
   ed_icon: "Prilagođena ikona",
-  ed_animations: "Animacije sušenja",
+  ed_animations: "Animacije",
   ed_compact: "Kompaktan prikaz",
   ed_zoom: "Dugme za uvećanje",
   ed_illustration_theme: "Tema ilustracije",

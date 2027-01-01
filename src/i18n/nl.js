@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Stapgrootte",
   ed_appearance: "Uiterlijk en gedrag",
   ed_icon: "Aangepast pictogram",
-  ed_animations: "Drooganimaties",
+  ed_animations: "Animaties",
   ed_compact: "Compacte modus",
   ed_zoom: "Vergrootknop",
   ed_illustration_theme: "Illustratiethema",

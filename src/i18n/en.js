@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Log step",
   ed_appearance: "Appearance & behaviour",
   ed_icon: "Custom icon",
-  ed_animations: "Drying animations",
+  ed_animations: "Animations",
   ed_compact: "Compact mode",
   ed_zoom: "Expand button",
   ed_illustration_theme: "Illustration theme",

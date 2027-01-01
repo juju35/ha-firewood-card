@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Trinstørrelse",
   ed_appearance: "Udseende og adfærd",
   ed_icon: "Brugerdefineret ikon",
-  ed_animations: "Tørringsanimationer",
+  ed_animations: "Animationer",
   ed_compact: "Kompakt tilstand",
   ed_zoom: "Udvid-knap",
   ed_illustration_theme: "Illustrationstema",

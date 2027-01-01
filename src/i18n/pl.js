@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Krok wpisu",
   ed_appearance: "Wygląd i działanie",
   ed_icon: "Własna ikona",
-  ed_animations: "Animacje suszenia",
+  ed_animations: "Animacje",
   ed_compact: "Tryb kompaktowy",
   ed_zoom: "Przycisk powiększenia",
   ed_illustration_theme: "Motyw ilustracji",
