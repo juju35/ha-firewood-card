@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Стъпка",
   ed_appearance: "Външен вид и поведение",
   ed_icon: "Собствена икона",
-  ed_animations: "Анимация на сушене",
+  ed_animations: "Анимации",
   ed_compact: "Компактен режим",
   ed_zoom: "Бутон за уголемяване",
   ed_illustration_theme: "Тема на илюстрацията",

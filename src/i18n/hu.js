@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Lépésköz",
   ed_appearance: "Megjelenés és működés",
   ed_icon: "Egyéni ikon",
-  ed_animations: "Száradási animációk",
+  ed_animations: "Animációk",
   ed_compact: "Kompakt mód",
   ed_zoom: "Nagyítás gomb",
   ed_illustration_theme: "Illusztráció témája",

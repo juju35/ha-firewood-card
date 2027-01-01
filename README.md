@@ -134,7 +134,7 @@ batches:
 | `step_volume` | `0.25` | Both: increment/preset step for **Log wood burned** |
 | `burn_action` | Update `input_number` directly | Both: optional script or button invoked when logging burned wood |
 | `icon` | Fire | Both: custom MDI icon (e.g. `mdi:pine-tree`) |
-| `animations` | `true` | Both: animate drying vapor wisps when drying batches exist |
+| `animations` | `true` | Both: animate drying vapor wisps when drying batches exist. `false` stops everything that moves in this card, its transitions too |
 | `compact` | `false` | Full card: cap displayed batches to 3 |
 | `illustration_theme` | `auto` | Both: `auto` (follow Home Assistant's theme), `day` or `night` |
 | `language` | Home Assistant's | Both: override the card language (22 languages) |

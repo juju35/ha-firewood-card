@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Ievades solis",
   ed_appearance: "Izskats un darbība",
   ed_icon: "Pielāgota ikona",
-  ed_animations: "Žūšanas animācijas",
+  ed_animations: "Animācijas",
   ed_compact: "Kompaktais režīms",
   ed_zoom: "Palielināšanas poga",
   ed_illustration_theme: "Ilustrācijas tēma",

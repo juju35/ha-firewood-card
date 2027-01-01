@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Passo prelievo",
   ed_appearance: "Aspetto e comportamento",
   ed_icon: "Icona personalizzata",
-  ed_animations: "Animazioni stagionatura",
+  ed_animations: "Animazioni",
   ed_compact: "Modalità compatta",
   ed_zoom: "Pulsante espandi",
   ed_illustration_theme: "Tema illustrazione",

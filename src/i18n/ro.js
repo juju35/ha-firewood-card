@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Pas introducere",
   ed_appearance: "Aspect și comportament",
   ed_icon: "Pictogramă proprie",
-  ed_animations: "Animații uscare",
+  ed_animations: "Animații",
   ed_compact: "Mod compact",
   ed_zoom: "Buton extindere",
   ed_illustration_theme: "Temă ilustrație",

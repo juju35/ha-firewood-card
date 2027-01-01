@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Paso de registro",
   ed_appearance: "Apariencia y comportamiento",
   ed_icon: "Icono personalizado",
-  ed_animations: "Animaciones de secado",
+  ed_animations: "Animaciones",
   ed_compact: "Modo compacto",
   ed_zoom: "Botón de ampliar",
   ed_illustration_theme: "Tema de ilustración",

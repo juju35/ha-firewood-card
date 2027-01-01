@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Шаг ввода",
   ed_appearance: "Вид и поведение",
   ed_icon: "Своя иконка",
-  ed_animations: "Анимация сушки",
+  ed_animations: "Анимации",
   ed_compact: "Компактный режим",
   ed_zoom: "Кнопка увеличения",
   ed_illustration_theme: "Тема иллюстрации",

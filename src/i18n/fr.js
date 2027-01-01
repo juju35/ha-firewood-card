@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Pas de saisie",
   ed_appearance: "Apparence & comportement",
   ed_icon: "Icône personnalisée",
-  ed_animations: "Animations de séchage",
+  ed_animations: "Animations",
   ed_compact: "Mode compact",
   ed_zoom: "Bouton d'agrandissement",
   ed_illustration_theme: "Thème de l'illustration",

@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Stegstorlek",
   ed_appearance: "Utseende & beteende",
   ed_icon: "Anpassad ikon",
-  ed_animations: "Torkningsanimation",
+  ed_animations: "Animationer",
   ed_compact: "Kompakt läge",
   ed_zoom: "Förstoringsknapp",
   ed_illustration_theme: "Illustrationstema",

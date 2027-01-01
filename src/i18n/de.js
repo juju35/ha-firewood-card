@@ -44,7 +44,7 @@ export default {
   ed_step_volume: "Schrittweite",
   ed_appearance: "Darstellung & Verhalten",
   ed_icon: "Eigenes Symbol",
-  ed_animations: "Trocknungsanimation",
+  ed_animations: "Animationen",
   ed_compact: "Kompaktmodus",
   ed_zoom: "Vergrößerungs-Button",
   ed_illustration_theme: "Illustrationsthema",
